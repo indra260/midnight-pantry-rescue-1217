@@ -1,37 +1,39 @@
-"""Midnight pantry rescue recipe card: chili-crisp tuna spaghetti.
+"""Midnight pantry rescue recipe card: crispy puttanesca gnocchi.
 
-Writes one structured recipe card (600-950 characters) to
-/output/entry.txt. Everything comes from the cupboard: spaghetti,
-tinned tuna, garlic, chilli flakes, soy and bottled lemon.
+Writes one structured recipe card to /output/entry.txt. Shelf-stable
+packet gnocchi is pan-fried straight from the packet (never boiled)
+and glazed with fried tomato paste, olives, capers and chilli.
 Deterministic, standard library only.
 """
 import os
 
 CARD = (
-    "MIDNIGHT CHILI-CRISP TUNA SPAGHETTI (serves 1, 12 minutes)\n"
-    "From the cupboard: 90 g spaghetti; 1 x 145 g tin tuna in oil; "
-    "2 garlic cloves, sliced; 1/2 tsp chilli flakes; 1 tbsp soy "
-    "sauce; 2 tsp bottled lemon juice; black pepper.\n"
-    "1. Boil spaghetti in 1 litre water with 1 tsp salt until 1 "
-    "minute shy of the packet time. Save 150 ml pasta water.\n"
-    "2. Meanwhile warm 2 tbsp of the tuna's oil in a wide pan on low. "
-    "Fry garlic and chilli flakes 1 minute, until pale gold, "
-    "never brown.\n"
-    "3. Add drained spaghetti, soy and 100 ml pasta water. Toss "
-    "hard 1 minute until glossy; add more water a splash at a "
-    "time if it looks dry.\n"
-    "4. Off the heat, fold in tuna in big flakes and the lemon. "
-    "Pepper generously and eat from the pan.\n"
-    "Pro tip: tuna goes in last, off the heat, so it stays moist; "
-    "the starchy pasta water, not extra oil, makes the sauce cling."
+    "CRISPY PUTTANESCA GNOCCHI (serves 1, one pan, 10 minutes)\n"
+    "From the cupboard: 250 g packet gnocchi; 2 tbsp olive oil; "
+    "2 tbsp tomato paste; 1 garlic clove, grated; 1/2 tsp chilli "
+    "flakes; 8 olives, halved; 1 tsp capers; 1 tbsp grated "
+    "parmesan (optional). No salt: olives and capers bring it.\n"
+    "1. Heat oil in a non-stick pan on medium-high. Add gnocchi "
+    "in one layer; leave untouched 3 minutes, until undersides "
+    "are gold and crisp.\n"
+    "2. Turn once, fry 2 minutes more. Push to the edges; in the "
+    "middle fry tomato paste, garlic and chilli 1 minute, until "
+    "brick-red and sweet-smelling.\n"
+    "3. Add olives, capers and 5 tbsp water. Toss 1 minute until "
+    "the paste turns into a glossy, salty-sour glaze clinging to "
+    "every crisp piece.\n"
+    "4. Eat from the pan, parmesan on top. One pan to wash.\n"
+    "Pro tip: never boil packet gnocchi first. Fried dry from the "
+    "packet it gets a crisp shell and soft centre; boiling makes "
+    "it gummy."
 )
 
 
 def main():
     text = CARD + "\n"
     assert 600 <= len(text) <= 950, len(text)
-    for need in ("90 g spaghetti", "145 g tin tuna", "150 ml",
-                 "Pro tip", "Off the heat"):
+    for need in ("250 g packet gnocchi", "2 tbsp tomato paste",
+                 "5 tbsp water", "Pro tip", "never boil"):
         assert need in text, need
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
